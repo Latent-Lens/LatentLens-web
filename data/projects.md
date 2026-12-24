@@ -6,7 +6,7 @@ shortTitle: PhaseFinder
 title: Flow Cytometry Cell-Cycle Analysis Web Application
 status: In Progress
 tags: Research, Bioinformatics, Web Application
-image: public/img/phasefinder.png
+image: public/img/phasefinder.webp
 summary: PhaseFinder is a web application for ingesting flow cytometry data, modeling cell-cycle distributions with the Dean-Jett-Fox model, and generating highly customizable, publication-ready plots.
 thumbClass: project-thumb-light
 detailUrl: projects/phase-finder.html
@@ -31,7 +31,7 @@ shortTitle: SILAC Proteomics
 title: SILAC Heavy-Methyl Post-Translational Modification Proteomics Analysis in *Saccharomyces cerevisiae*
 status: In Progress
 tags: Consulting, Proteomics
-image: public/img/silac.png
+image: public/img/silac.webp
 summary: Quantitative analysis of heavy carbon-13-labeled-methionine/methyl groups and light methylation-derived post-translational modifications (PTMs), alongside broader PTM profiling, in *Saccharomyces cerevisiae* across three experimental conditions.
 thumbClass: project-thumb-light
 detailUrl: projects/silac-proteomics.html
@@ -57,7 +57,7 @@ shortTitle: The Paper Trail
 title: The Paper Trail: An academic citation explorer
 status: In Progress
 tags: Research, Big Data
-image: public/img/papertrail.png
+image: public/img/paptrail.png
 summary: The Paper Trail, stylized as “ThePaperTrail,” is an interactive web application that helps users identify authors who cite a selected researcher’s published works.
 thumbClass: project-thumb-light
 detailUrl: projects/thepapertrail.html
@@ -76,7 +76,7 @@ shortTitle: Whole and PTM Proteomics
 title: Whole Proteome and Methyl Proteome Alterations Due to Methyl Donor Abundance Changes
 status: Complete
 tags: Consulting, Proteomics
-image: public/img/ptm_analysis_flow.png
+image: public/img/ptm_analysis_flow.webp
 summary: Differential whole-proteome and methyl-proteome analysis between wild-type and S-adenosyl-methionine synthetase-deficient cells.
 thumbClass: project-thumb-light
 detailUrl: projects/whole-ptm-proteomics.html
@@ -103,13 +103,13 @@ shortTitle: Bulk RNA-seq
 title: Characterization of Gene Expression Differences Resulting from Altered Methyl Donor Abundance
 status: Complete, Published
 tags: Consulting, Transcriptomics
-image: public/img/rna_seq_workflow.png
+image: public/img/rna_seq_workflow.webp
 summary: Differential expression analysis of *Saccharomyces cerevisiae* mutants to characterize gene expression changes associated with disrupted methyl-donor availability.
 thumbClass: project-thumb-rnaseq
 detailUrl: projects/bulk-rna-seq.html
 ---
 RNA-seq data were analyzed from *Saccharomyces cerevisiae* strains carrying mutations that alter the availability of S-adenosylmethionine (SAM), the primary cellular methyl donor. The study compared transcriptomic profiles between wild-type yeast and mutant strains to identify gene expression differences and further characterize their biological processes/molecular functions, and pathways affected by altered cellular methylation and methyl cycle capacity.
-We developed an RNA-seq analysis workflow utilizing nf-core's RNA-seq pipeline [10.5281/zenodo.1400710] to process raw sequencing reads, perform quality control, and handle alignment and transcript quantification. These outputs were then analyzed with a containerized DESeq2 workflow to identify differentially expressed genes across experimental conditions. Gene Ontology (GO) and pathway enrichment analyses were used to evaluate the broader biological impact of disrupted SAM metabolism.
+We developed an RNA-seq analysis workflow utilizing nf-core's RNA-seq pipeline ([10.5281/zenodo.1400710](https://doi.org/10.5281/zenodo.1400710)) to process raw sequencing reads, perform quality control, and handle alignment and transcript quantification. These outputs were then analyzed with a containerized DESeq2 workflow to identify differentially expressed genes across experimental conditions. Gene Ontology (GO) and pathway enrichment analyses were used to evaluate the broader biological impact of disrupted SAM metabolism.
 
 
 ### Deliverables
@@ -129,7 +129,7 @@ shortTitle: GlobalWeather
 title: Global Weather and Natural Hazards Web Application
 status: In Progress
 tags: Research, Big Data
-image: public/img/weather_diagram.png
+image: public/img/weather_diagram.webp
 summary: A web application for identifying global locations that match user-defined filters for weather, natural hazard risks, and other criteria. 
 thumbClass: project-thumb-light
 detailUrl: projects/global-weather.html

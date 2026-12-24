@@ -14,6 +14,7 @@
   <meta property="og:title" content="The Paper Trail: An academic citation explorer | LatentLens" />
   <meta property="og:description" content="The Paper Trail, stylized as “ThePaperTrail,” is an interactive web application that helps users identify authors who cite a selected researcher’s published works." />
   <meta property="og:image" content="https://latentlens.org/public/img/logo.png" />
+  <meta property="og:image:alt" content="LatentLens logo" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
@@ -27,6 +28,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="navbar" aria-label="Primary navigation">
       <a class="brand" href="/" aria-label="LatentLens home">
@@ -38,22 +40,41 @@
         <a href="/publications">publications</a>
         <a href="/repositories">repositories</a>
       </div>
+
+      <div class="mobile-controls">
+        <button class="menu-toggle collapsed" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="/">about</a>
+      <a class="active" href="/projects">projects</a>
+      <a href="/publications">publications</a>
+      <a href="/repositories">repositories</a>
+    </div>
   </header>
 
-  <main class="page-container">
+  <main class="page-container" id="main" tabindex="-1">
     <!-- PROJECT_DETAIL_START -->
       <p class="breadcrumb"><a href="/projects">projects</a> / The Paper Trail</p>
       <div class="project-header-full">
         <div class="post-header project-header-left">
           <h1>The Paper Trail: An academic citation explorer</h1>
         </div>
-        <div class="project-detail-actions"><a class="app-link-btn app-link-btn-large disabled" href="#">Launch App ↗</a></div>
+        <div class="project-detail-actions"><span class="app-link-btn app-link-btn-large disabled">App not yet available</span></div>
       </div>
       <article class="intro-section project-detail">
 
+
+        <figure class="project-hero">
+          <img src="/public/img/paptrail.png" alt="" />
+        </figure>
         <p>The Paper Trail provides researchers with a streamlined way to identify authors who cite a selected researcher’s publications. The application supports citation-network exploration, helping users identify researchers with overlapping scholarly interests, recurring citation relationships, and potential collaborators within a field.</p>
-        <h3>Deliverables</h3>
+        <h2>Deliverables</h2>
         <ul>
           <li><strong>Web Application</strong>: An interactive web application that allows users to search for an author, review that author’s publications, identify citing researchers, and download structured citation data for further analysis.</li>
         </ul>

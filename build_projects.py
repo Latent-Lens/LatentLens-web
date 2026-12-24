@@ -127,16 +127,28 @@ def strip_markdown(text: str) -> str:
     return text
 
 
+def render_link(match: re.Match[str]) -> str:
+    label, url = match.groups()
+    is_internal = url.startswith("/") and not url.startswith("//")
+    target_attr = "" if is_internal else ' target="_blank" rel="noopener noreferrer"'
+    return f'<a href="{url}"{target_attr}>{label}</a>'
+
+
+def render_app_link(project: Project, extra_class: str = "") -> str:
+    app_url = project.get("appUrl")
+    if not app_url:
+        return ""
+    if project.get("appUrlDisabled", "").lower() in ("true", "yes", "1"):
+        return f'<span class="app-link-btn{extra_class} disabled">App not yet available</span>'
+    return f'<a class="app-link-btn{extra_class}" href="{escape(app_url)}" target="_blank" rel="noopener noreferrer">Launch App ↗</a>'
+
+
 def render_inline_markdown(text: str) -> str:
     if not text:
         return ""
     escaped = escape(text)
     # Simple link parsing (e.g., [text](url))
-    escaped = re.sub(
-        r'\[([^\]]+)\]\(([^)]+)\)',
-        r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
-        escaped
-    )
+    escaped = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', render_link, escaped)
     # Simple bold parsing (e.g., **text**)
     escaped = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', escaped)
     # Simple italic/emphasis parsing (e.g., *text*)
@@ -171,25 +183,20 @@ def render_project_card(project: Project, asset_prefix: str = "/") -> str:
 
     image_html = ""
     if has_valid_image(project):
-        image_html = f'\n              <img class="project-image" src="{escape(image)}" alt="" />'
+        image_html = f'\n              <img class="project-image" src="{escape(image)}" alt="" loading="lazy" />'
     thumb_text_html = f"<span>{thumb_text}</span>" if thumb_text else ""
 
     tags_html = render_tags(project)
     meta_stacked = " project-meta-stacked" if tags_html else ""
 
-    app_url = project.get("appUrl")
-    is_disabled = project.get("appUrlDisabled", "").lower() in ("true", "yes", "1")
-    disabled_class = " disabled" if is_disabled else ""
-    actual_url = "#" if is_disabled else escape(app_url)
-    target_attr = "" if is_disabled else ' target="_blank" rel="noopener noreferrer"'
-
-    if app_url:
-        actions_html = f'<div class="project-actions"><a class="read-more" href="{url}">Read More →</a><a class="app-link-btn{disabled_class}" href="{actual_url}"{target_attr}>Launch App ↗</a></div>'
+    app_link = render_app_link(project)
+    if app_link:
+        actions_html = f'<div class="project-actions"><a class="read-more" href="{url}">Read More →</a>{app_link}</div>'
     else:
         actions_html = f'<a class="read-more" href="{url}">Read More →</a>'
 
     return f"""          <article class="project-card">
-            <a class="project-thumb-link" href="{url}" aria-label="{title}">
+            <a class="project-thumb-link" href="{url}" aria-label="{escape(strip_markdown(project.get("title")))}">
               <div class="project-thumb {thumb_class}" aria-hidden="true">{thumb_text_html}</div>{image_html}
             </a>
             <div class="project-content">
@@ -319,9 +326,8 @@ def render_publication_item(pub: Publication, index: int) -> str:
 
     # Format authors with equal contribution circled i and bold group name
     author_list = [a.strip() for a in authors_raw.split(",") if a.strip()]
-    has_equal_contrib = pub.get("equal_contribution", "").lower() in ("true", "yes", "1")
-    if "*" in authors_raw:
-        has_equal_contrib = True
+    # An asterisk means equal contribution unless the entry sets equal_contribution itself
+    has_equal_contrib = pub.get("equal_contribution", "yes" if "*" in authors_raw else "").lower() in ("true", "yes", "1")
 
     formatted_authors = []
     for author in author_list:
@@ -371,7 +377,7 @@ def render_publication_item(pub: Publication, index: int) -> str:
     buttons = []
     abstract_id = f"pub-abstract-{index}"
     if pub.body:
-        buttons.append(f'<button class="pub-btn" data-toggle-target="{abstract_id}">Abstract</button>')
+        buttons.append(f'<button class="pub-btn" data-toggle-target="{abstract_id}" aria-expanded="false" aria-controls="{abstract_id}">Abstract</button>')
 
     # Determine DOI vs HTML button
     if doi_val:
@@ -382,7 +388,7 @@ def render_publication_item(pub: Publication, index: int) -> str:
     bibtex_id = f"pub-bibtex-{index}"
     bibtex_content = pub.get("bibtex")
     if bibtex_content:
-        buttons.append(f'<button class="pub-btn" data-toggle-target="{bibtex_id}">Bib</button>')
+        buttons.append(f'<button class="pub-btn" data-toggle-target="{bibtex_id}" aria-expanded="false" aria-controls="{bibtex_id}">Bib</button>')
 
     if pdf:
         buttons.append(f'<a href="{escape(pdf)}" class="pub-btn pub-btn-link" target="_blank" rel="noopener noreferrer">PDF</a>')
@@ -393,10 +399,9 @@ def render_publication_item(pub: Publication, index: int) -> str:
 
     buttons_html = f'\n              <div class="pub-btn-row">{" ".join(buttons)}</div>' if buttons else ""
 
-    # Generate Altmetric and Dimensions badges if possible
+    # Static badges only: the CSP in _headers blocks third-party embed scripts
     badges = []
     
-    # 1. Check for explicit Shields.io badges first
     altmetric_count = pub.get("altmetric")
     scholar_count = pub.get("scholar")
     citations_count = pub.get("citations") or pub.get("dimensions")
@@ -418,15 +423,6 @@ def render_publication_item(pub: Publication, index: int) -> str:
     if inspire_count:
         # Shields.io Inspire-HEP badge
         badges.append(f'<a href="https://inspirehep.net" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/inspire-{escape(inspire_count)}-black?style=flat" alt="Inspire-HEP {escape(inspire_count)}" style="height: 20px; border-radius: 4px; vertical-align: middle;"></a>')
-
-    # 2. If no explicit badges, fall back to live embeds if DOI/PMID is present
-    if not badges:
-        if doi_val:
-            badges.append(f'<div class="altmetric-embed" data-badge-type="4" data-condensed="true" data-hide-no-mentions="true" data-doi="{escape(doi_val)}"></div>')
-            badges.append(f'<span class="__dimensions_badge_embed__" data-doi="{escape(doi_val)}" data-style="small_rectangle" data-hide-zero-citations="true"></span>')
-        elif pmid_val:
-            badges.append(f'<div class="altmetric-embed" data-badge-type="4" data-condensed="true" data-hide-no-mentions="true" data-pmid="{escape(pmid_val)}"></div>')
-            badges.append(f'<span class="__dimensions_badge_embed__" data-pmid="{escape(pmid_val)}" data-style="small_rectangle" data-hide-zero-citations="true"></span>')
 
     badges_html = f'\n              <div class="pub-badges">{" ".join(badges)}</div>' if badges else ""
 
@@ -515,7 +511,7 @@ def render_markdown_body(markdown: str) -> str:
                 html_blocks.append("        </ul>")
                 in_list = False
             heading_text = line_strip[4:].strip()
-            html_blocks.append(f"        <h3>{render_inline_markdown(heading_text)}</h3>")
+            html_blocks.append(f"        <h2>{render_inline_markdown(heading_text)}</h2>")
         elif line_strip.startswith("## "):
             if in_list:
                 html_blocks.append("        </ul>")
@@ -542,15 +538,8 @@ def render_markdown_body(markdown: str) -> str:
 
 
 def render_project_detail(project: Project, asset_prefix: str = "/") -> str:
-    app_url = project.get("appUrl")
-    is_disabled = project.get("appUrlDisabled", "").lower() in ("true", "yes", "1")
-    disabled_class = " disabled" if is_disabled else ""
-    actual_url = "#" if is_disabled else escape(app_url)
-    target_attr = "" if is_disabled else ' target="_blank" rel="noopener noreferrer"'
-
-    app_btn_html = ""
-    if app_url:
-        app_btn_html = f'\n        <div class="project-detail-actions"><a class="app-link-btn app-link-btn-large{disabled_class}" href="{actual_url}"{target_attr}>Launch App ↗</a></div>'
+    app_link = render_app_link(project, " app-link-btn-large")
+    app_btn_html = f'\n        <div class="project-detail-actions">{app_link}</div>' if app_link else ""
 
     image = asset_path(project.get("image"), asset_prefix)
     image_html = ""
@@ -560,6 +549,10 @@ def render_project_detail(project: Project, asset_prefix: str = "/") -> str:
         <figure class="project-hero">
           <img src="{escape(image)}" alt="" />
         </figure>"""
+
+    contact_html = ""
+    if "Consulting" in project.tags:
+        contact_html = '\n        <p class="project-contact">Have a similar question? <a href="mailto:contact@LatentLens.org">Email contact@LatentLens.org</a></p>'
 
     breadcrumb_text = render_inline_markdown(project.get("shortTitle") or project.get("title") or project.slug)
 
@@ -571,7 +564,7 @@ def render_project_detail(project: Project, asset_prefix: str = "/") -> str:
       </div>
       <article class="intro-section project-detail">
 {image_html}
-{render_markdown_body(project.body)}
+{render_markdown_body(project.body)}{contact_html}
       </article>"""
 
 
@@ -856,7 +849,8 @@ def build() -> None:
                     if cache_info.get("title", "").strip().lower() == title_lower:
                         pub_pmid = cache_pmid
                         break
-            if pub_pmid in active_pmids:
+            # Posters have no PubMed ID, so they are always shown
+            if pub_pmid in active_pmids or pub.get("abbr") == "Poster":
                 filtered_pubs.append(pub)
                 
         pub_html = PUBLICATIONS_INDEX.read_text(encoding="utf-8")

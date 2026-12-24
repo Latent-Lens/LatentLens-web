@@ -4,22 +4,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LatentLens | Biomedical Informatics Consulting and Research Group</title>
-  <meta name="description" content="Biomedical informatics consultancy and research group." />
+  <title>LatentLens | Biomedical Informatics Consultancy and Research Group</title>
+  <meta name="description" content="LatentLens is a biomedical informatics consultancy and research group offering reproducible analysis, study design and audits of existing results." />
   <link rel="canonical" href="https://latentlens.org/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://latentlens.org/" />
-  <meta property="og:title" content="LatentLens | Biomedical Informatics Consulting and Research Group" />
-  <meta property="og:description" content="Biomedical informatics consultancy and research group." />
+  <meta property="og:title" content="LatentLens | Biomedical Informatics Consultancy and Research Group" />
+  <meta property="og:description" content="LatentLens is a biomedical informatics consultancy and research group offering reproducible analysis, study design and audits of existing results." />
   <meta property="og:image" content="https://latentlens.org/public/img/logo.png" />
+  <meta property="og:image:alt" content="LatentLens logo" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://latentlens.org/" />
-  <meta property="twitter:title" content="LatentLens | Biomedical Informatics Consulting and Research Group" />
-  <meta property="twitter:description" content="Biomedical informatics consultancy and research group." />
+  <meta property="twitter:title" content="LatentLens | Biomedical Informatics Consultancy and Research Group" />
+  <meta property="twitter:description" content="LatentLens is a biomedical informatics consultancy and research group offering reproducible analysis, study design and audits of existing results." />
   <meta property="twitter:image" content="https://latentlens.org/public/img/logo.png" />
 
   <link rel="icon" href="/public/img/icon.svg" />
@@ -33,7 +34,7 @@
   "alternateName": "Latent Lens",
   "url": "https://latentlens.org",
   "logo": "https://latentlens.org/public/img/logo.png",
-  "description": "Biomedical informatics consulting and research group",
+  "description": "Biomedical informatics consultancy and research group",
   "sameAs": [
     "https://github.com/Latent-Lens"
   ]
@@ -42,6 +43,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="navbar" aria-label="Primary navigation">
       <a class="brand" href="/" aria-label="LatentLens home">
@@ -56,7 +58,7 @@
       </div>
 
       <div class="mobile-controls">
-        <button class="menu-toggle collapsed" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle collapsed" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
           <span></span>
           <span></span>
           <span></span>
@@ -64,7 +66,7 @@
       </div>
     </nav>
 
-    <div class="mobile-nav" hidden>
+    <div class="mobile-nav" id="mobile-nav" hidden>
       <a class="active" href="/">about</a>
       <a href="/projects">projects</a>
       <a href="/publications">publications</a>
@@ -72,7 +74,7 @@
     </div>
   </header>
 
-  <main class="page-container">
+  <main class="page-container" id="main" tabindex="-1">
     <section id="about" class="intro-section">
       <div class="post-header">
         <h1>LatentLens</h1>
@@ -93,40 +95,63 @@
                 eyes. We can help shape the study design, build interpretable models, audit
                 results, and turn exploratory work into results reliable enough to share.
               </p>
-            </div>
 
-            <aside class="profile-panel" aria-label="LatentLens profile">
-              <img src="/public/img/logo.svg" alt="" />
-            </aside>
-          </div>
-
-          <div class="contact-row">
-            <div class="contact-block">
               <p class="contact-blurb">
-                Need help with a bioinformatics or medical informatics analysis? Contact LatentLens to discuss your
-                project goals and learn how we can help turn your data into reliable, interpretable results.
+                Need help with a bioinformatics or medical informatics analysis? Tell us about your samples, your
+                data type and the question you want answered.
               </p>
-              <div class="social-row" aria-label="Social links">
-                <a href="mailto:contact@LatentLens.org" aria-label="Email LatentLens">
-                  <img src="/public/img/mail.svg" alt="" />
-                </a>
-                <a href="https://github.com/latent-lens" aria-label="LatentLens on GitHub">
-                  <img src="/public/img/github.svg" alt="" />
-                </a>
-              </div>
+              <ul class="contact-links">
+                <li>
+                  <a href="mailto:contact@LatentLens.org"><img src="/public/img/mail.svg" width="32" height="32" alt="Email" /><span>contact@LatentLens.org</span></a>
+                </li>
+                <li>
+                  <a href="https://github.com/latent-lens"><img src="/public/img/github.svg" width="32" height="32" alt="GitHub" /><span>github.com/latent-lens</span></a>
+                </li>
+              </ul>
             </div>
-            <div class="profile-spacer" aria-hidden="true"></div>
+
+            <figure class="proof-panel">
+              <a href="/projects/bulk-rna-seq">
+                <img src="/public/img/rna_seq_workflow.webp" width="1249" height="642" alt="Diagram of an RNA-seq workflow, from sequencing and read quality control to differential expression results" />
+              </a>
+              <figcaption>
+                Workflow diagram from our <a href="/projects/bulk-rna-seq">bulk RNA-seq project</a>. Results published in
+                <a href="https://doi.org/10.1093/g3journal/jkae002" target="_blank" rel="noopener noreferrer">G3 (2024)</a>.
+              </figcaption>
+            </figure>
           </div>
         </article>
       </div>
 
     </section>
 
+    <section class="list-section">
+      <h2>what we do</h2>
+      <dl class="service-list">
+        <div>
+          <dt>Finish the analysis</dt>
+          <dd>We take core facility output, such as RNA-seq FASTQ files and Spectronaut or PEAKS Studio results, through to biological interpretation and manuscript-ready results/figures.</dd>
+        </div>
+        <div>
+          <dt>Deliver work you can check</dt>
+          <dd>You receive interactive HTML reports, result workbooks and data dictionaries, not only final figures.</dd>
+        </div>
+        <div>
+          <dt>Review existing work</dt>
+          <dd>We audit analyses and study designs you already have.</dd>
+        </div>
+        <div>
+          <dt>Build research tools</dt>
+          <dd>We develop our own applications, such as <a href="/projects/phase-finder">PhaseFinder</a> for flow cytometry.</dd>
+        </div>
+      </dl>
+    </section>
+
     <section class="list-section" id="news">
-      <h2><a href="#news">news</a></h2>
+      <h2>news</h2>
       <div class="dated-list">
         <!-- NEWS_LIST_START -->
-        <p><time datetime="2026-06-11">June 11, 2026</time><span>Check out the work in progress <a href="/projects/phase-finder" target="_blank" rel="noopener noreferrer">PhaseFinder project</a>, an interactive web application for ingesting flow cytometry data, modeling cell-cycle distributions using the Dean-Jett-Fox model, and generating highly customizable, publication-ready plots.</span></p>
+        <p><time datetime="2026-06-11">June 11, 2026</time><span>Check out the work in progress <a href="/projects/phase-finder">PhaseFinder project</a>, an interactive web application for ingesting flow cytometry data, modeling cell-cycle distributions using the Dean-Jett-Fox model, and generating highly customizable, publication-ready plots.</span></p>
         <p><time datetime="2026-05-30">May 30, 2026</time><span>LatentLens website is now live!</span></p>
         <!-- NEWS_LIST_END -->
       </div>

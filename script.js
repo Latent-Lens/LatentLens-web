@@ -17,6 +17,12 @@
     });
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !mobileNav || mobileNav.hasAttribute('hidden')) return;
+    menuToggle?.click();
+    menuToggle?.focus();
+  });
+
   const year = document.querySelector('[data-year]');
   if (year) {
     year.textContent = String(new Date().getFullYear());
@@ -54,21 +60,4 @@
     btn.classList.toggle('active', isHidden);
     btn.setAttribute('aria-expanded', String(isHidden));
   });
-
-  // Dynamic GitHub Repositories
-  const statsContainer = document.getElementById('github-stats-container');
-  const reposContainer = document.getElementById('github-repos-container');
-
-  if (statsContainer && reposContainer) {
-    const langColors = {
-      JavaScript: '#f1e05a',
-      TypeScript: '#3178c6',
-      Python: '#3572A5',
-      HTML: '#e34c26',
-      CSS: '#563d7c',
-      Java: '#b07219',
-      Ruby: '#701516',
-      R: '#198ce7',
-      C: '#555555',
-      'C++': '#f34b7d',
 })();

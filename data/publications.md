@@ -1,5 +1,19 @@
 # Publications
 
+## Distinct Proteomic and Translational Effects of sam1 and sam2 deletion in Saccharomyces cerevisiae
+year: 2026
+authors: Grove D, Do T*, Warrick JE, Kearse MG, Lape M, Strome ED
+equal_contribution: no
+journal: KY-INBRE Annual Research Conference, Louisville, KY, Sep 11-12
+abbr: Poster
+
+## Investigating Distinct Roles of the Yeast AdoMet Synthetases Sam1 and Sam2
+year: 2026
+authors: Grove D, Do T*, Warrick JE, Kearse MG, Lape M, Strome ED
+equal_contribution: no
+journal: National IDeA Symposium of Biomedical Research Excellence, Rockville, Maryland, June 14-17
+abbr: Poster
+
 ## Interpretable models for biomedical signal discovery
 year: 2026
 authors: LatentLens Research Group, A. Collaborator, B. Partner
@@ -79,7 +93,7 @@ authors: McKayla Remines, Makailyn G Schoonover, Zoey Knox, Kailee Kenwright, Ke
 journal: G3 (Bethesda, Md.)
 volume: 14
 issue: 4
-abbr: Research
+abbr: Paper
 html: https://doi.org/10.1093/g3journal/jkae002
 bibtex: |
   @article{remines2024profiling,
