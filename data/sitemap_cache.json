@@ -1,42 +1,42 @@
 {
   "https://latentlens.org/": {
-    "hash": "dfc850a878b85b62d4ace8f06ae0b721",
+    "hash": "81aff32d728c6ff93060fad5b115edb8",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/projects": {
-    "hash": "385ad95e7e2c03cf36569a64988bfa2b",
+    "hash": "1da6bc217ca38bf44970d1ef6c30d664",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/publications": {
-    "hash": "777996209729d741d9dc5ce848c66080",
+    "hash": "089e0592301e654325f3b709e2be2b0f",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/repositories": {
-    "hash": "d55d1894c358c3b3f100a367a2f40c09",
+    "hash": "be1e2782f690d7c5cd30bcf481cd6092",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/projects/phase-finder": {
-    "hash": "56da531b31535f75e9aa09dd0ea6663d",
+    "hash": "325e0bf8eac6694eaee415c415fc2b13",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/projects/silac-proteomics": {
-    "hash": "a896c9299d308e057c1162f04d95465f",
+    "hash": "f8886801d656834c51771c9459d5d94a",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/projects/thepapertrail": {
-    "hash": "2638cc8f15e6b8efbd11bcd316d0c858",
+    "hash": "0b611386303d682db5c66f2a4caff5b8",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/projects/whole-ptm-proteomics": {
-    "hash": "3d437294f42b18881101c280440669e4",
+    "hash": "dc3ec76493bbd019ab3a4e34733d19f8",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/projects/bulk-rna-seq": {
-    "hash": "720f069148ec237c76a71cc5907b7b58",
+    "hash": "9ccfc370f98283a2932c973d4f2e53df",
     "lastmod": "2026-12-24"
   },
   "https://latentlens.org/projects/global-weather": {
-    "hash": "f5b931d5f13f01ef9e1192caa09a04bf",
+    "hash": "9d1e9b45ebb008573777ba4c574e96d1",
     "lastmod": "2026-12-24"
   }
 }

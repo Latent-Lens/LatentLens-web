@@ -1,17 +1,17 @@
 # Publications
 
-## Distinct Proteomic and Translational Effects of sam1 and sam2 deletion in Saccharomyces cerevisiae
+## Distinct Proteomic and Translational Effects of *sam1* and *sam2* deletion in *Saccharomyces cerevisiae*
 year: 2026
 authors: Grove D, Do T*, Warrick JE, Kearse MG, Lape M, Strome ED
 equal_contribution: no
-journal: KY-INBRE Annual Research Conference, Louisville, KY, Sep 11-12
+journal: KY-INBRE Annual Research Conference, Louisville, KY, Sep 11–12
 abbr: Poster
 
 ## Investigating Distinct Roles of the Yeast AdoMet Synthetases Sam1 and Sam2
 year: 2026
 authors: Grove D, Do T*, Warrick JE, Kearse MG, Lape M, Strome ED
 equal_contribution: no
-journal: National IDeA Symposium of Biomedical Research Excellence, Rockville, Maryland, June 14-17
+journal: National IDeA Symposium of Biomedical Research Excellence, Rockville, Maryland, June 14–17
 abbr: Poster
 
 ## Interpretable models for biomedical signal discovery
@@ -87,7 +87,8 @@ bibtex: |
 Background and Objectives: This study aimed to identify the occupational and personal factors influencing burnout syndrome (BS) and depression among dentists in academic faculties, oral and dental health centres (ODHCs), and private clinics. Materials and Methods: This prospective, cross-sectional study was carried out on dentists working in different regions of Turkey. Data were gathered through an online questionnaire hosted on Google Forms. The questionnaire consisted of demographic data and Maslach BS Inventory (MBI) and Beck Depression Inventory (BDI) sections. The demographic data collected included age, height, weight, marital status, blood type, gender, monthly income, income satisfaction, and whether the participant had enough free time. The dentists were divided into three groups, namely, faculty setting, private clinic, and ODHC, according to the institutions at which they worked. Results: The study was composed of 290 dentists, including 172 males and 118 females, with an average age of 36.98 ± 5.56 years. In total, 128 of the dentists worked in faculties, 72 worked in private clinics, and 90 worked in ODHCs. The study found that women exhibited higher EE scores than men (p < 0.05). The comparison of BS and depression scores showed no statistically significant differences between groups based on marital status or blood type (p > 0.05). There was no significant relationship between emotional exhaustion (EE), depersonalisation (DP), personal accomplishment (PA), and depression scores according to age, BMI, and work experience (p < 0.05). It was found that the EE scores of the dentists working in faculties and private clinics were lower than those of the dentists working in ODHCs (p < 0.05). Monthly income was associated with depression (r = -0.35). Conclusions: The findings reveal that dentists employed in ODHCs reported greater levels of EE. These results suggest a pressing need for enhancements in the work environments of dentists, especially in ODHCs.
 
 
-## Profiling the compendium of changes in Saccharomyces cerevisiae due to mutations that alter availability of the main methyl donor S-Adenosylmethionine
+## Profiling the compendium of changes in *Saccharomyces cerevisiae* due to mutations that alter availability of the main methyl donor S-Adenosylmethionine
+pmid: 38184845
 year: 2024
 authors: McKayla Remines, Makailyn G Schoonover, Zoey Knox, Kailee Kenwright, Kellyn M Hoffert, Amila Coric, James Mead, Joseph Ampfer, Serigne Seye, Erin D Strome
 journal: G3 (Bethesda, Md.)

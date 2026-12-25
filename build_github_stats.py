@@ -35,6 +35,24 @@ def graphql_query(token, query, variables):
     with urllib.request.urlopen(req, timeout=10) as resp:
         return json.loads(resp.read())
 
+def get_total_commits_all_time(token, login):
+    url = f"https://api.github.com/search/commits?q=author:{login}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github.cloak-preview",
+            "User-Agent": "LatentLens-Builder"
+        }
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read())
+            return data.get("total_count", 0)
+    except Exception as e:
+        print(f"Warning: Could not fetch total commits for {login} via search API: {e}")
+        return 0
+
 def calculate_lines_of_code(token, login, repos):
     total_added = 0
     total_deleted = 0
@@ -136,6 +154,11 @@ query($login: String!) {
     bio
     followers { totalCount }
     publicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 100) { totalCount nodes { name } }
+    privateRepos: repositories(privacy: PRIVATE, ownerAffiliations: OWNER, first: 100) { totalCount nodes { name } }
+    contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
+    }
   }
   organization(login: $login) {
     name
@@ -143,6 +166,7 @@ query($login: String!) {
     avatarUrl
     description
     publicRepos: repositories(privacy: PUBLIC, first: 100) { totalCount nodes { name } }
+    privateRepos: repositories(privacy: PRIVATE, first: 100) { totalCount nodes { name } }
   }
 }
 """
@@ -169,6 +193,13 @@ query($login: String!) {
 }
 """
 
+def format_number(num):
+    if num >= 1000000:
+        return f"{num/1000000:.1f}M"
+    if num >= 1000:
+        return f"{num/1000:.1f}k"
+    return str(num)
+
 def build_stats():
     token = load_env()
     if not token:
@@ -194,16 +225,26 @@ def build_stats():
         name = profile.get("name") or login
         avatar = profile.get("avatarUrl")
         public_repos = profile.get("publicRepos", {}).get("totalCount", 0)
+        private_repos = profile.get("privateRepos", {}).get("totalCount", 0)
         bio = profile.get("bio") or profile.get("description") or ""
         url = f"https://github.com/{login}"
-        
+
+        numbers = [f"{public_repos} Public / {private_repos} Private Repos"]
+        if not is_org:
+            contributions = profile["contributionsCollection"]
+            commits_this_year = contributions["totalCommitContributions"] + contributions["restrictedContributionsCount"]
+            numbers.append(f"{format_number(commits_this_year)} Commits (this year)")
+            numbers.append(f"{format_number(get_total_commits_all_time(token, login))} Commits (all time)")
+        numbers_html = "".join(f"\n            <span>{number}</span>" for number in numbers)
+
         stats_html += f"""
       <div class="stat-card">
         <img src="{avatar}" alt="" class="stat-avatar" />
         <div class="stat-info">
           <h2><a href="{url}" target="_blank" rel="noopener noreferrer">{name}</a></h2>
           <p>{bio}</p>
-          <p class="stat-numbers">{public_repos} public {"repository" if public_repos == 1 else "repositories"}</p>
+          <p class="stat-numbers">{numbers_html}
+          </p>
         </div>
       </div>"""
 

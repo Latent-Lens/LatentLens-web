@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="LatentLens logo" />
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:card" content="summary" />
   <meta property="twitter:url" content="https://latentlens.org/projects/bulk-rna-seq" />
   <meta property="twitter:title" content="Characterization of Gene Expression Differences Resulting from Altered Methyl Donor Abundance | LatentLens" />
   <meta property="twitter:description" content="Differential expression analysis of Saccharomyces cerevisiae mutants to characterize gene expression changes associated with disrupted methyl-donor availability." />
@@ -36,7 +36,7 @@
       </a>
       <div class="desktop-nav">
         <a href="/">about</a>
-        <a class="active" href="/projects">projects</a>
+        <a class="active" aria-current="true" href="/projects">projects</a>
         <a href="/publications">publications</a>
         <a href="/repositories">repositories</a>
       </div>
@@ -52,7 +52,7 @@
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="/">about</a>
-      <a class="active" href="/projects">projects</a>
+      <a class="active" aria-current="true" href="/projects">projects</a>
       <a href="/publications">publications</a>
       <a href="/repositories">repositories</a>
     </div>
@@ -70,7 +70,7 @@
 
 
         <figure class="project-hero">
-          <img src="/public/img/rna_seq_workflow.webp" alt="" />
+          <img src="/public/img/rna_seq_workflow.webp" alt="" width="1249" height="642" />
         </figure>
         <p>RNA-seq data were analyzed from <em>Saccharomyces cerevisiae</em> strains carrying mutations that alter the availability of S-adenosylmethionine (SAM), the primary cellular methyl donor. The study compared transcriptomic profiles between wild-type yeast and mutant strains to identify gene expression differences and further characterize their biological processes/molecular functions, and pathways affected by altered cellular methylation and methyl cycle capacity.</p>
         <p>We developed an RNA-seq analysis workflow utilizing nf-core&#x27;s RNA-seq pipeline (<a href="https://doi.org/10.5281/zenodo.1400710" target="_blank" rel="noopener noreferrer">10.5281/zenodo.1400710</a>) to process raw sequencing reads, perform quality control, and handle alignment and transcript quantification. These outputs were then analyzed with a containerized DESeq2 workflow to identify differentially expressed genes across experimental conditions. Gene Ontology (GO) and pathway enrichment analyses were used to evaluate the broader biological impact of disrupted SAM metabolism.</p>

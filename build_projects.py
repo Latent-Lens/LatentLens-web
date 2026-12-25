@@ -21,6 +21,7 @@ ROBOTS_TXT = ROOT / "robots.txt"
 SITEMAP_XML = ROOT / "sitemap.xml"
 PUBLICATIONS_MD = ROOT / "data" / "publications.md"
 PUBLICATIONS_INDEX = ROOT / "pages" / "publications.html"
+NOT_FOUND_PAGE = ROOT / "pages" / "404.html"
 PMIDS_TXT = ROOT / "data" / "pmids.txt"
 PUBMED_CACHE_JSON = ROOT / "data" / "pubmed_cache.json"
 
@@ -163,6 +164,18 @@ def has_valid_image(project: Project) -> bool:
     return (ROOT / image_path_str).is_file()
 
 
+def image_size_attrs(path: Path) -> str:
+    """Width and height attributes, so the page keeps space for the image while it loads."""
+    head = path.read_bytes()[:30]
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        width, height = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    elif head[8:16] == b"WEBPVP8 ":
+        width, height = (int.from_bytes(head[i:i + 2], "little") & 0x3FFF for i in (26, 28))
+    else:  # shortcut: reads PNG and lossy WebP only, extend when another format is used
+        return ""
+    return f' width="{width}" height="{height}"'
+
+
 def render_project_card(project: Project, asset_prefix: str = "/") -> str:
     title = render_inline_markdown(project.get("title"))
     url = escape(clean_project_path(project))
@@ -183,7 +196,7 @@ def render_project_card(project: Project, asset_prefix: str = "/") -> str:
 
     image_html = ""
     if has_valid_image(project):
-        image_html = f'\n              <img class="project-image" src="{escape(image)}" alt="" loading="lazy" />'
+        image_html = f'\n              <img class="project-image" src="{escape(image)}" alt=""{image_size_attrs(ROOT / project.get("image"))} loading="lazy" />'
     thumb_text_html = f"<span>{thumb_text}</span>" if thumb_text else ""
 
     tags_html = render_tags(project)
@@ -547,7 +560,7 @@ def render_project_detail(project: Project, asset_prefix: str = "/") -> str:
         image_html = f"""
 
         <figure class="project-hero">
-          <img src="{escape(image)}" alt="" />
+          <img src="{escape(image)}" alt=""{image_size_attrs(ROOT / project.get("image"))} />
         </figure>"""
 
     contact_html = ""
@@ -669,6 +682,11 @@ def generate_redirects(projects: list[Project]) -> str:
     return "\n".join(rules) + "\n"
 
 
+def skip_png_originals(folder: str, names: list[str]) -> list[str]:
+    """Leave out large PNG originals that have a WebP copy; the site only uses the copy."""
+    return [name for name in names if name.endswith(".png") and f"{name[:-4]}.webp" in names]
+
+
 def export_site(projects: list[Project]) -> None:
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
@@ -679,6 +697,7 @@ def export_site(projects: list[Project]) -> None:
         (PROJECTS_INDEX, OUT_DIR / "projects.html"),
         (PUBLICATIONS_INDEX, OUT_DIR / "publications.html"),
         (REPOSITORIES_INDEX, OUT_DIR / "repositories.html"),
+        (NOT_FOUND_PAGE, OUT_DIR / "404.html"),
         (ROBOTS_TXT, OUT_DIR / "robots.txt"),
         (SITEMAP_XML, OUT_DIR / "sitemap.xml"),
     ]:
@@ -688,7 +707,7 @@ def export_site(projects: list[Project]) -> None:
         shutil.copy2(ROOT / asset, OUT_DIR / asset)
 
     if (ROOT / "public").exists():
-        shutil.copytree(ROOT / "public", OUT_DIR / "public")
+        shutil.copytree(ROOT / "public", OUT_DIR / "public", ignore=skip_png_originals)
 
     out_projects = OUT_DIR / "projects"
     out_projects.mkdir()
