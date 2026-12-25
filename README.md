@@ -43,6 +43,6 @@ python build_github_stats.py && python build_projects.py
 - `index.html`: The main homepage template.
 - `pages/`: Contains all subpages (e.g., repositories, about, contact).
 - `data/`: Markdown files holding structured data for projects, news, and publications.
-- `public/`: Static assets such as images and fonts.
+- `public/`: Static assets such as images and fonts. Project images can have smaller copies named `name-760.webp` and `name-1080.webp`; the build offers them to smaller screens when they exist. To make one: `ffmpeg -i name.png -vf "scale=760:-2:flags=lanczos" -c:v libwebp -quality 82 name-760.webp`. Fonts are cached for a year, so give a changed font a new file name.
 - `styles.css` / `script.js`: Global vanilla CSS and JavaScript files.
 - `out/`: The final static directory generated for Cloudflare Pages deployment.

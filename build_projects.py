@@ -176,6 +176,17 @@ def image_size_attrs(path: Path) -> str:
     return f' width="{width}" height="{height}"'
 
 
+def srcset_attrs(path: Path, sizes: str) -> str:
+    """Offer the smaller copies (name-760.webp, name-1080.webp), if they exist, so phones download less."""
+    copies = [(w, path.with_name(f"{path.stem}-{w}.webp")) for w in (760, 1080)]
+    copies = [f"/{copy.relative_to(ROOT).as_posix()} {w}w" for w, copy in copies if copy.is_file()]
+    full_width = re.search(r'width="(\d+)"', image_size_attrs(path))
+    if not copies or not full_width:
+        return ""
+    copies.append(f"/{path.relative_to(ROOT).as_posix()} {full_width[1]}w")
+    return f' srcset="{escape(", ".join(copies))}" sizes="{sizes}"'
+
+
 def render_project_card(project: Project, asset_prefix: str = "/") -> str:
     title = render_inline_markdown(project.get("title"))
     url = escape(clean_project_path(project))
@@ -196,7 +207,7 @@ def render_project_card(project: Project, asset_prefix: str = "/") -> str:
 
     image_html = ""
     if has_valid_image(project):
-        image_html = f'\n              <img class="project-image" src="{escape(image)}" alt=""{image_size_attrs(ROOT / project.get("image"))} loading="lazy" />'
+        image_html = f'\n              <img class="project-image" src="{escape(image)}" alt=""{image_size_attrs(ROOT / project.get("image"))}{srcset_attrs(ROOT / project.get("image"), "(max-width: 760px) calc(100vw - 2rem), 510px")} loading="lazy" />'
     thumb_text_html = f"<span>{thumb_text}</span>" if thumb_text else ""
 
     tags_html = render_tags(project)
@@ -560,7 +571,7 @@ def render_project_detail(project: Project, asset_prefix: str = "/") -> str:
         image_html = f"""
 
         <figure class="project-hero">
-          <img src="{escape(image)}" alt=""{image_size_attrs(ROOT / project.get("image"))} />
+          <img src="{escape(image)}" alt=""{image_size_attrs(ROOT / project.get("image"))}{srcset_attrs(ROOT / project.get("image"), "(max-width: 760px) calc(100vw - 2rem), 760px")} />
         </figure>"""
 
     contact_html = ""

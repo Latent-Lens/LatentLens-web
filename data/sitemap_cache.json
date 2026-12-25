@@ -1,42 +1,42 @@
 {
   "https://latentlens.org/": {
-    "hash": "81aff32d728c6ff93060fad5b115edb8",
-    "lastmod": "2026-12-24"
+    "hash": "e48ffdf630e5d2f9b9e512a4e739cc4d",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/projects": {
-    "hash": "bf300799241ee45ca60ac91e591e3f01",
+    "hash": "6d0680d0f0ed3635ee943d412b6e8b7e",
     "lastmod": "2026-12-25"
   },
   "https://latentlens.org/publications": {
-    "hash": "089e0592301e654325f3b709e2be2b0f",
-    "lastmod": "2026-12-24"
+    "hash": "3969e44e52bf31f665f703c78174fd56",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/repositories": {
-    "hash": "be1e2782f690d7c5cd30bcf481cd6092",
-    "lastmod": "2026-12-24"
+    "hash": "55456eb8f606ac0d06ec8a862fd60ec4",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/projects/phase-finder": {
-    "hash": "325e0bf8eac6694eaee415c415fc2b13",
-    "lastmod": "2026-12-24"
+    "hash": "64b6bd54ea41f41441e5e3b280e932cf",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/projects/silac-proteomics": {
-    "hash": "f8886801d656834c51771c9459d5d94a",
-    "lastmod": "2026-12-24"
+    "hash": "21995d3dadcfdd4671e3226323dc284c",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/projects/thepapertrail": {
-    "hash": "0b611386303d682db5c66f2a4caff5b8",
-    "lastmod": "2026-12-24"
+    "hash": "5bc7599c8c5545e184953e106978252c",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/projects/whole-ptm-proteomics": {
-    "hash": "dc3ec76493bbd019ab3a4e34733d19f8",
-    "lastmod": "2026-12-24"
+    "hash": "17271e1e458d806a518144154ff61aef",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/projects/bulk-rna-seq": {
-    "hash": "9ccfc370f98283a2932c973d4f2e53df",
-    "lastmod": "2026-12-24"
+    "hash": "dd7a09271bc0c777ba08dedff476e753",
+    "lastmod": "2026-12-25"
   },
   "https://latentlens.org/projects/global-weather": {
-    "hash": "9d1e9b45ebb008573777ba4c574e96d1",
-    "lastmod": "2026-12-24"
+    "hash": "82725a17150307c82de003653811c0b1",
+    "lastmod": "2026-12-25"
   }
 }

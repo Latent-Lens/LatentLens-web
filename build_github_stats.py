@@ -223,7 +223,7 @@ def build_stats():
             continue
         
         name = profile.get("name") or login
-        avatar = profile.get("avatarUrl")
+        avatar = f'{profile.get("avatarUrl")}&s=144'  # shown at 72px
         public_repos = profile.get("publicRepos", {}).get("totalCount", 0)
         private_repos = profile.get("privateRepos", {}).get("totalCount", 0)
         bio = profile.get("bio") or profile.get("description") or ""

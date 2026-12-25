@@ -24,6 +24,7 @@
   <meta property="twitter:image" content="https://latentlens.org/public/img/logo.png" />
 
   <link rel="icon" href="/public/img/icon.svg" />
+  <link rel="preload" href="/public/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 
@@ -70,7 +71,7 @@
 
 
         <figure class="project-hero">
-          <img src="/public/img/rna_seq_workflow.webp" alt="" width="1249" height="642" />
+          <img src="/public/img/rna_seq_workflow.webp" alt="" width="1249" height="642" srcset="/public/img/rna_seq_workflow-760.webp 760w, /public/img/rna_seq_workflow-1080.webp 1080w, /public/img/rna_seq_workflow.webp 1249w" sizes="(max-width: 760px) calc(100vw - 2rem), 760px" />
         </figure>
         <p>RNA-seq data were analyzed from <em>Saccharomyces cerevisiae</em> strains carrying mutations that alter the availability of S-adenosylmethionine (SAM), the primary cellular methyl donor. The study compared transcriptomic profiles between wild-type yeast and mutant strains to identify gene expression differences and further characterize their biological processes/molecular functions, and pathways affected by altered cellular methylation and methyl cycle capacity.</p>
         <p>We developed an RNA-seq analysis workflow utilizing nf-core&#x27;s RNA-seq pipeline (<a href="https://doi.org/10.5281/zenodo.1400710" target="_blank" rel="noopener noreferrer">10.5281/zenodo.1400710</a>) to process raw sequencing reads, perform quality control, and handle alignment and transcript quantification. These outputs were then analyzed with a containerized DESeq2 workflow to identify differentially expressed genes across experimental conditions. Gene Ontology (GO) and pathway enrichment analyses were used to evaluate the broader biological impact of disrupted SAM metabolism.</p>
