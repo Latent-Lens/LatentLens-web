@@ -59,7 +59,7 @@ status: In Progress
 tags: Research, Big Data
 image: public/img/paptrail.png
 summary: The Paper Trail, stylized as “ThePaperTrail,” is an interactive web application that helps users identify authors who cite a selected researcher’s published works.
-thumbClass: project-thumb-light
+thumbClass: project-thumb-light project-thumb-roomy
 detailUrl: projects/thepapertrail.html
 appUrl: https://ThePaperTrail.LatentLens.org
 appUrlDisabled: true

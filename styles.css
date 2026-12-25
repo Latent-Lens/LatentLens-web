@@ -309,11 +309,14 @@ main:focus {
   background: var(--global-bg-color);
   border-top: 1px solid var(--global-divider-color);
   padding: 0.5rem 0;
+  max-height: calc(100vh - var(--navbar-height));
+  max-height: calc(100dvh - var(--navbar-height));
+  overflow-y: auto;
 }
 
 .mobile-nav a {
   display: block;
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
   color: var(--global-text-color);
   font-size: var(--text-body);
 }
@@ -480,12 +483,14 @@ main:focus {
     transform 0.2s ease;
 }
 
-.project-card:hover {
-  border-color: color-mix(in srgb, var(--global-theme-color), transparent 45%);
-  box-shadow:
-    0 10px 20px rgba(0, 0, 0, 0.08),
-    0 2px 6px rgba(0, 0, 0, 0.06);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--global-theme-color), transparent 45%);
+    box-shadow:
+      0 10px 20px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+  }
 }
 
 .project-thumb-link {
@@ -515,11 +520,16 @@ main:focus {
   transition: transform 0.28s ease;
 }
 
-.project-card:hover .project-thumb,
-.project-card:hover .project-image,
 .project-thumb-link:focus-visible .project-thumb,
 .project-thumb-link:focus-visible .project-image {
   transform: scale(1.06);
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-thumb,
+  .project-card:hover .project-image {
+    transform: scale(1.06);
+  }
 }
 
 .project-thumb-blue {
@@ -543,6 +553,11 @@ main:focus {
   object-position: center;
   background: var(--color-white);
   transition: transform 0.28s ease;
+}
+
+/* Extra space for wide images, so the hover zoom stays clear of the card edges */
+.project-thumb-roomy + .project-image {
+  padding: 1.75rem;
 }
 
 .project-thumb-red {
@@ -675,9 +690,11 @@ main:focus {
   text-decoration: none !important;
 }
 
-.app-link-btn:hover {
-  background-color: var(--color-launch-hover);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .app-link-btn:hover {
+    background-color: var(--color-launch-hover);
+    transform: translateY(-1px);
+  }
 }
 
 .app-link-btn.disabled {
@@ -941,11 +958,19 @@ main:focus {
   user-select: none;
 }
 
-.pub-btn:hover,
 .pub-btn.active {
   background: var(--global-text-color);
   color: var(--global-bg-color);
   text-decoration: none;
+}
+
+/* Touch screens keep :hover after a tap, which would make a closed panel's button look open. */
+@media (hover: hover) {
+  .pub-btn:hover {
+    background: var(--global-text-color);
+    color: var(--global-bg-color);
+    text-decoration: none;
+  }
 }
 
 .pub-btn-link {
@@ -953,10 +978,12 @@ main:focus {
   color: var(--color-primary-blue);
 }
 
-.pub-btn-link:hover {
-  background: var(--global-theme-color);
-  border-color: var(--global-theme-color);
-  color: var(--global-bg-color);
+@media (hover: hover) {
+  .pub-btn-link:hover {
+    background: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
 }
 
 .pub-toggle-panel {
@@ -1241,11 +1268,14 @@ main:focus {
     min-width: 90px;
     padding: 0.2rem 0.6rem;
   }
+}
 
-  /* Finger-sized targets */
+/* Finger-sized targets: phones, plus touch screens of any width (tablets, sideways phones) */
+@media (max-width: 760px), (pointer: coarse) {
   .pub-btn,
   .app-link-btn,
-  .read-more {
+  .read-more,
+  .repo-name a {
     min-width: 44px;
     min-height: 44px;
     display: inline-flex;
@@ -1253,8 +1283,98 @@ main:focus {
     justify-content: center;
   }
 
-  .site-footer a {
+  .desktop-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-footer a,
+  .breadcrumb a,
+  .stat-info h2 a {
     padding: 0.75rem 0;
+  }
+}
+
+@media print {
+  body {
+    display: block;
+    padding-top: 0;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .skip-link,
+  .desktop-nav,
+  .mobile-controls,
+  .mobile-nav:not([hidden]),
+  .read-more,
+  .app-link-btn,
+  .pub-btn-row {
+    display: none;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card,
+  .project-hero,
+  .proof-panel,
+  .pub-item,
+  .stat-card,
+  .repo-card,
+  .service-list div,
+  .dated-list p,
+  .project-detail li {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* The DOI button is hidden on paper, so print the address after the title. */
+  .pub-title a::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  /* Label text is white, so its background has to print. */
+  .project-badge,
+  .abbr {
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Keep the footer from spilling onto a page of its own */
+  main {
+    padding-bottom: 0;
+  }
+
+  .pub-year-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+  }
+
+  .site-footer {
+    padding: 0.5rem 0;
+    break-inside: avoid;
+    background: none;
+    color: var(--global-text-color);
+  }
+
+  .site-footer a {
+    color: var(--global-text-color);
   }
 }
 
