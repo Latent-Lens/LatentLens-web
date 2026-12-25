@@ -140,5 +140,3 @@ This web application is designed to help users evaluate potential travel or relo
 
 ### Deliverables
 - **Web Application**: An interactive web application that allows users to filter and compare global locations based on weather, natural hazard risk, and other selected criteria.
-
-

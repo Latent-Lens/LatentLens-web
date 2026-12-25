@@ -49,23 +49,16 @@
   --color-primary-blue: #336699;
   --color-primary-red: #ec5c42;
 
-
-  --color-light-coral: #ff9d8c;
   --color-dark-coral: #b93820;
-
-  --color-light-slate: #6392c6;
   --color-dark-slate: #1a3c61;
 
   --global-text-color: #475569;
 
-
   --color-white: #ffffff;
-  --color-black: #000000;
 
   --global-bg-color: var(--color-white);
 
   --global-text-color-light: var(--global-text-color);
-  --global-heading-color: var(--color-dark-coral);
   --global-theme-color: var(--color-primary-blue);
   --global-hover-color: var(--color-primary-blue);
 
@@ -73,11 +66,8 @@
   --global-footer-bg-color: var(--global-text-color);
   --global-footer-link-color: var(--color-white);
   --global-divider-color: rgba(15, 23, 42, 0.08);
-
-  /* Divider with slate theme */
   --global-card-bg-color: #f1f5f9;
 
-  /* Background Light */
   --navbar-height: 57px;
   --font-sans: Roboto, "Roboto Fallback", Arial, sans-serif;
 
@@ -88,7 +78,6 @@
   --text-title: 1.25rem;
   --text-heading: 1.5rem;
   --font-mono: "Source Code Pro", Consolas, monospace;
-
 
   --color-complete: #15803d;
   --color-progress: #D9B44A;
@@ -212,8 +201,6 @@ main:focus {
   height: var(--navbar-height);
   background-color: var(--global-bg-color);
   border-bottom: 1px solid var(--global-divider-color);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .navbar {
@@ -244,6 +231,11 @@ main:focus {
   gap: 0.4rem;
 }
 
+/* Pull the last link's padding out, so its text ends on the page's right edge */
+.desktop-nav {
+  margin-right: -0.9rem;
+}
+
 .desktop-nav a {
   padding: 0.25rem 0.9rem;
   color: var(--global-text-color);
@@ -261,9 +253,6 @@ main:focus {
   background: transparent;
   color: var(--global-text-color);
   cursor: pointer;
-}
-
-.menu-toggle {
   width: 44px;
   height: 44px;
   margin-right: -11px;
@@ -589,7 +578,7 @@ main:focus {
   align-items: center;
   min-height: 1.45rem;
   padding: 0.15rem 0.5rem;
-  border: 1px solid var(--color-white);
+  border: 1px solid var(--color-primary-blue);
   border-radius: 3px;
   background: var(--color-primary-blue);
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.28);
@@ -767,6 +756,7 @@ main:focus {
 .project-hero img {
   max-width: 100%;
   height: auto;
+  padding: 0.65rem;
   display: block;
 }
 
@@ -901,14 +891,6 @@ main:focus {
 
 .author-name {
   color: var(--global-text-color);
-  text-decoration: none;
-  transition: all 0.15s ease;
-}
-
-.author-name:hover {
-  color: var(--global-hover-color);
-  border-bottom-style: solid;
-  border-bottom-color: var(--global-hover-color);
 }
 
 .author-name strong {
